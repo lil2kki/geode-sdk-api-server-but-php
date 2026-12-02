@@ -1,7 +1,20 @@
 RewriteEngine On
 RewriteBase /
 
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [L]
+# Block direct access to data directory
+RewriteRule ^data(?:/|$) - [F,L,NC]
 
-RewriteRule ^ index.php [L,QSA]
+# Block hidden files and directories
+RewriteRule (^|/)\. - [F,L]
+
+# Block sensitive file extensions
+<FilesMatch "\.(json|json5|jsonl|db|sqlite|sqlite3|log|bak|backup|old|tmp|temp|ini|conf|config|env|lock|pem|key|sql)$">
+    Require all denied
+</FilesMatch>
+
+# Allow existing public files
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [END]
+
+# Route everything else to index.php
+RewriteRule ^ index.php [END,QSA]

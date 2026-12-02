@@ -1,0 +1,3 @@
+User-agent: *
+Host: open-geode.ir
+Sitemap: https://open-geode.ir/sitemap.php

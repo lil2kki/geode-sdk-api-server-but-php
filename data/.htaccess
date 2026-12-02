@@ -1,6 +1,6 @@
-<FilesMatch ".*">
-    Order Allow,Deny
-    Deny from all
-</FilesMatch>
+<IfModule mod_authz_core.c>
 Require all denied
-Options -Indexes
+</IfModule>
+<IfModule mod_access_compat.c>
+Deny from all
+</IfModule>
